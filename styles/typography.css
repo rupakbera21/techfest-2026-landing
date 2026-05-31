@@ -1,0 +1,70 @@
+/* ============================================================
+   TYPOGRAPHY — Font definitions and scale
+   ============================================================ */
+
+/* Display headings */
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+}
+.h1 { font-size: clamp(var(--text-5xl), 8vw, var(--text-8xl)); }
+.h2 { font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); }
+.h3 { font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl)); }
+.h4 { font-size: var(--text-2xl); }
+.h5 { font-size: var(--text-xl); }
+
+/* Section title pattern */
+.section-tag {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--clr-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--grad-accent-h);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--clr-text-primary);
+}
+
+.section-subtitle {
+  font-size: var(--text-lg);
+  color: var(--clr-text-secondary);
+  line-height: var(--leading-normal);
+  max-width: 560px;
+}
+
+/* Utility text classes */
+.text-gradient {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-cyan    { color: var(--clr-cyan); }
+.text-magenta { color: var(--clr-magenta); }
+.text-muted   { color: var(--clr-text-muted); }
+.text-secondary { color: var(--clr-text-secondary); }
+
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+.tracking-widest { letter-spacing: var(--tracking-widest); }
+.uppercase { text-transform: uppercase; }

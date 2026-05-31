@@ -1,0 +1,276 @@
+/* ============================================================
+   ANIMATIONS — Keyframes and animation utility classes
+   ============================================================ */
+
+/* --- Core Keyframes --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes clipReveal {
+  from { clip-path: inset(0 100% 0 0); opacity: 0; }
+  to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+}
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--glow-cyan-sm); opacity: 0.8; }
+  50%       { box-shadow: var(--glow-cyan);   opacity: 1; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.5; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0);   opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.5; }
+}
+@keyframes border-trace {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes data-flow {
+  0%   { stroke-dashoffset: 1000; opacity: 0; }
+  10%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;    opacity: 1; }
+}
+@keyframes node-appear {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);    opacity: 1; }
+}
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes blink-cursor {
+  0%, 100% { border-right-color: var(--clr-cyan); }
+  50%       { border-right-color: transparent; }
+}
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.7; }
+}
+
+/* --- Reveal Classes (GSAP-assigned) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left  { opacity: 0; transform: translateX(-48px); }
+.reveal-right { opacity: 0; transform: translateX(48px); }
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+}
+
+/* Stagger utility: JS sets --delay on each child */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+[data-stagger].is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utility animation classes */
+.anim-float       { animation: float 4s ease-in-out infinite; }
+.anim-pulse-glow  { animation: pulse-glow 2.5s ease-in-out infinite; }
+.anim-spin-slow   { animation: spin-slow 20s linear infinite; }
+.anim-fade-up     { animation: fadeUp var(--dur-slow) var(--ease-out) both; }
+
+/* ============================================================
+   PHASE 3 — Motion Enhancement Additions
+   ============================================================ */
+
+/* ---- will-change budget hints ---- */
+.btn,
+.glass-card,
+.event-card,
+.speaker-card,
+.about__feature,
+.stat-chip         { will-change: transform; }
+.hero__title-text     { will-change: background-position, filter; }
+.navbar            { will-change: background, backdrop-filter; }
+.timeline__line-progress { will-change: height; }
+
+/* ---- Neon border trace on event cards ---- */
+@keyframes neon-border-trace {
+  0%   { background-position: 0%   0%;   }
+  25%  { background-position: 100% 0%;   }
+  50%  { background-position: 100% 100%; }
+  75%  { background-position: 0%   100%; }
+  100% { background-position: 0%   0%;   }
+}
+
+.event-card {
+  background-image: none;
+  position: relative;
+}
+.event-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    var(--angle, 0deg),
+    transparent 40%,
+    rgba(0,245,255,0.6) 50%,
+    rgba(255,0,204,0.5) 60%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur-med);
+  pointer-events: none;
+}
+.event-card:hover::after {
+  opacity: 1;
+  animation: border-rotate 2.5s linear infinite;
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-rotate {
+  to { --angle: 360deg; }
+}
+
+/* ---- Speaker card holographic ring — contained, subtle ---- */
+.holo-ring::before { animation: pulse-ring 2.4s ease-out infinite;        opacity: 0.4; }
+.holo-ring::after  { animation: pulse-ring 2.4s ease-out 1.2s infinite;   opacity: 0.25; }
+
+/* Speaker card hover — ring brightens */
+.speaker-card:hover .speaker-card__portrait {
+  box-shadow: 0 0 24px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.2);
+  transition: box-shadow var(--dur-med);
+}
+
+/* ---- Badge dot pulse ---- */
+.badge--dot::before {
+  animation: pulse-glow 1.8s ease-in-out infinite;
+}
+
+/* ---- Stat chip value — gradient pulse ---- */
+@keyframes stat-gradient-flow {
+  0%,100% { background-position:   0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+.stat-chip__value {
+  background-size: 200% 100%;
+  animation: stat-gradient-flow 3s ease-in-out infinite;
+}
+
+/* ---- Scroll progress bar (injected by init.js) ---- */
+#scrollProgress {
+  transition: width 0.1s linear;
+}
+
+/* ---- Cursor glow (injected by init.js) ---- */
+#cursorGlow {
+  transition: left 0.1s ease-out, top 0.1s ease-out;
+}
+
+/* ---- Magnetic ripple (keyframe referenced by magnetic.js) ---- */
+@keyframes magnetic-ripple {
+  from { transform: scale(0); opacity: 1; }
+  to   { transform: scale(1); opacity: 0; }
+}
+
+/* ---- Neon border trace on sponsor logos on hover ---- */
+.sponsor-logo {
+  transition: color var(--dur-med), border-color var(--dur-med),
+              background var(--dur-med), transform var(--dur-med),
+              box-shadow var(--dur-med);
+}
+.sponsor-logo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow-cyan-sm);
+}
+
+/* ---- Timeline item dot pulse when active ---- */
+.timeline-item.is-visible .timeline-item__dot {
+  animation: pulse-glow 2s ease-in-out 0.5s infinite;
+}
+
+/* ---- Section header tag line animation ---- */
+.section-tag {
+  position: relative;
+  overflow: hidden;
+}
+.section-tag::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,0.15), transparent);
+  animation: scan-sweep 3s ease-in-out infinite;
+}
+@keyframes scan-sweep {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* ---- Hero Title Shimmer Sweep Effect ---- */
+@keyframes hero-shimmer {
+  0%   { background-position: 0%   center; }
+  50%  { background-position: 100% center; }
+  100% { background-position: 0%   center; }
+}
+
+/* ---- Reduced-motion overrides ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:   0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:  0.01ms !important;
+  }
+  .will-change { will-change: auto !important; }
+}

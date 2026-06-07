@@ -1,3 +1,9 @@
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/7e124c12-efec-4d01-8079-86afc5fd9631" width="100%" controls autoplay muted loop>
+    Your browser does not support the video tag.
+  </video>
+  <p><i>TechFest Landing Page Version 1.</i></p>
+</div>
 # Techfest IIT Bombay 2026 - Landing Page
 
 Welcome to the official landing page for **Techfest IIT Bombay 2026**, Asia's Largest Science & Technology Festival!

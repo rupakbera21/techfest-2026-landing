@@ -1,0 +1,335 @@
+/* ============================================================
+   3D TRANSFORMS — Perspective, depth layers, and 3D effects
+   ============================================================ */
+
+/* ---- Global 3D Stage ---- */
+.scene-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---- Sections as 3D Glass Panes ---- */
+.section {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+/* ---- Depth Layer System ---- */
+.depth-layer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.depth-layer--far    { z-index: -3; opacity: 0.3; }
+.depth-layer--mid    { z-index: -2; opacity: 0.5; }
+.depth-layer--near   { z-index: -1; opacity: 0.7; }
+
+/* ---- 3D Section Entrance Transforms ---- */
+.section[data-3d-enter] {
+  --3d-progress: 0;
+}
+
+/* ---- 3D Perspective Container ---- */
+.perspective-container {
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+/* ---- 3D Card Styles ---- */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+}
+.card-3d:hover {
+  transform: rotateY(5deg) rotateX(-3deg) translateZ(20px);
+}
+
+/* ---- 3D Event Card Entrance ---- */
+.event-card.fly-in {
+  opacity: 0;
+  transform: perspective(800px) translateZ(-200px) rotateX(15deg);
+  transition: transform 0.8s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+.event-card.fly-in.is-visible {
+  opacity: 1;
+  transform: perspective(800px) translateZ(0) rotateX(0);
+}
+
+/* ---- 3D Section Depth Gate ---- */
+.depth-gate {
+  position: relative;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.depth-gate::before {
+  content: '';
+  position: absolute;
+  inset: -40px -80px;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(0,245,255,0.08) 0%,
+    rgba(255,0,204,0.04) 40%,
+    transparent 70%
+  );
+  transform: translateZ(-50px);
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+/* ---- Floating Glass Panel Effect ---- */
+.glass-pane {
+  transform: translateZ(0);
+  transition: transform 0.8s var(--ease-out);
+  backface-visibility: hidden;
+}
+
+/* ---- 3D Section Transitions ---- */
+
+/* Zoom-through (Hero → About) */
+.section--about .container {
+  transform-style: preserve-3d;
+}
+
+/* 3D Grid Background */
+.grid-3d {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -4;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+  transform: perspective(500px) rotateX(60deg);
+  transform-origin: center 120%;
+  mask-image: linear-gradient(to top, black 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 70%);
+}
+
+/* ---- Wireframe Globe Container ---- */
+.globe-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+/* ---- 3D Floating Object Indicators ---- */
+.floating-obj {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---- Depth Shadow System ---- */
+.depth-shadow {
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.3),
+    0 8px 32px rgba(0,0,0,0.2),
+    0 16px 64px rgba(0,0,0,0.1);
+  transition: box-shadow 0.6s var(--ease-out);
+}
+.depth-shadow:hover {
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.4),
+    0 16px 48px rgba(0,0,0,0.3),
+    0 32px 96px rgba(0,0,0,0.15),
+    0 0 40px rgba(0,245,255,0.1);
+}
+
+/* ---- 3D Button Depth ---- */
+.btn {
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+.btn:hover {
+  transform: translateY(-2px) translateZ(10px);
+}
+.btn:active {
+  transform: translateY(0) translateZ(0) scale(0.97);
+}
+
+/* ---- Parallax Depth Particles ---- */
+.parallax-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.parallax-particle--cyan {
+  background: radial-gradient(circle, rgba(0,245,255,0.6), transparent 70%);
+  box-shadow: 0 0 12px rgba(0,245,255,0.4);
+}
+.parallax-particle--magenta {
+  background: radial-gradient(circle, rgba(255,0,204,0.5), transparent 70%);
+  box-shadow: 0 0 12px rgba(255,0,204,0.3);
+}
+.parallax-particle--purple {
+  background: radial-gradient(circle, rgba(123,47,255,0.5), transparent 70%);
+  box-shadow: 0 0 12px rgba(123,47,255,0.3);
+}
+
+/* ---- 3D Timeline Unfold ---- */
+.timeline__track {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.timeline-item {
+  transform-style: preserve-3d;
+}
+.timeline-item.fold-in {
+  transform: perspective(800px) rotateX(-60deg);
+  transform-origin: top center;
+  opacity: 0;
+  transition: transform 0.9s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+.timeline-item.fold-in.is-visible {
+  transform: perspective(800px) rotateX(0deg);
+  opacity: 1;
+}
+
+/* ---- Sponsor 3D Scatter ---- */
+.sponsor-logo {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* ---- Section Divider 3D Line ---- */
+.section-divider-3d {
+  position: relative;
+  height: 120px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-divider-3d::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-cyan), var(--clr-magenta), transparent);
+  box-shadow: 0 0 20px rgba(0,245,255,0.4), 0 0 40px rgba(0,245,255,0.2);
+}
+
+/* ---- 3D Glow Orbs (decorative) ---- */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity, border-radius;
+  animation: blobMorph 12s ease-in-out infinite alternate;
+}
+
+@keyframes blobMorph {
+  0% {
+    border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+    transform: scale(1) rotate(0deg);
+  }
+  34% {
+    border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+    transform: scale(1.1) rotate(60deg);
+  }
+  67% {
+    border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+    transform: scale(0.9) rotate(120deg);
+  }
+  100% {
+    border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+    transform: scale(1) rotate(180deg);
+  }
+}
+.glow-orb--cyan {
+  background: rgba(0,245,255,0.15);
+}
+.glow-orb--magenta {
+  background: rgba(255,0,204,0.12);
+}
+.glow-orb--purple {
+  background: rgba(123,47,255,0.10);
+}
+
+/* ---- About Section Globe Glow ---- */
+.about__globe-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(0,245,255,0.12) 0%,
+    rgba(123,47,255,0.06) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: -1;
+  animation: blobMorph 15s ease-in-out infinite alternate-reverse;
+}
+
+/* ---- Enhanced Card 3D Hover ---- */
+.glass-card {
+  transform-style: preserve-3d;
+}
+.glass-card::after {
+  transform: translateZ(-1px);
+}
+
+/* ---- Speaker Card 3D Float ---- */
+.speaker-card {
+  transform-style: preserve-3d;
+}
+.speaker-card:hover {
+  transform: translateY(-8px) translateZ(15px) rotateX(-2deg);
+}
+
+/* ---- 3D Stats Counter ---- */
+.stat-chip {
+  transform-style: preserve-3d;
+}
+.stat-chip:hover {
+  transform: translateY(-6px) translateZ(10px);
+}
+
+/* ---- Responsive 3D ---- */
+@media (max-width: 768px) {
+  .grid-3d {
+    background-size: 50px 50px;
+  }
+  .globe-container {
+    max-width: 280px;
+    height: 280px;
+  }
+  .depth-gate::before {
+    inset: -20px -40px;
+  }
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .event-card.fly-in,
+  .timeline-item.fold-in,
+  .glass-pane,
+  .speaker-card,
+  .stat-chip {
+    transform: none !important;
+    transition: opacity 0.3s !important;
+  }
+  .grid-3d,
+  .depth-layer,
+  .glow-orb,
+  .parallax-particle {
+    display: none !important;
+  }
+}

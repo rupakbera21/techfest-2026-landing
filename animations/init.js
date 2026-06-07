@@ -25,6 +25,33 @@
   onReady(function () {
 
     /* ======================================================
+       0. LENIS SMOOTH SCROLL (Fluidy Design)
+    ====================================================== */
+    if (typeof Lenis !== 'undefined') {
+      var lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.15, // Higher lerp = faster/snappier response
+        wheelMultiplier: 1.5, // Scroll further per wheel tick
+        smoothWheel: true,
+      });
+
+      // Sync Lenis with GSAP ScrollTrigger
+      if (typeof ScrollTrigger !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function(time) {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+    }
+
+    /* ======================================================
        If user prefers reduced motion — only apply opacity
        fades, skip transform-heavy effects.
     ====================================================== */
@@ -45,13 +72,7 @@
       initTitleGlow();
     }
 
-    /* ======================================================
-       2. DIGITAL RAIN
-       Inject canvas before content layers are measured
-    ====================================================== */
-    if (typeof initDigitalRain === 'function') {
-      initDigitalRain();
-    }
+
 
     /* ======================================================
        3. MAGNETIC — Buttons sitewide
@@ -97,6 +118,14 @@
           glareOpacity: 0.07,
           scale:        1.015,
           perspective:  700
+        });
+
+        /* 3D-enhanced stat chips */
+        initCardTilt('.stat-chip', {
+          maxTilt:      4,
+          glareOpacity: 0.05,
+          scale:        1.01,
+          perspective:  600
         });
       }
     }, 400); /* 400ms delay ensures dynamic cards are rendered */
@@ -242,27 +271,124 @@
       /* Only on desktop */
       if (window.matchMedia('(hover: none)').matches) return;
 
-      var dot = document.createElement('div');
-      dot.id  = 'cursorGlow';
-      dot.setAttribute('aria-hidden', 'true');
-      dot.style.cssText = [
-        'position:fixed',
-        'width:320px', 'height:320px',
-        'border-radius:50%',
-        'background:radial-gradient(circle, rgba(0,245,255,0.055) 0%, transparent 70%)',
-        'pointer-events:none',
-        'z-index:0',
-        'transform:translate(-50%,-50%)',
-        'will-change:left,top',
-        'transition:left 0.12s ease-out, top 0.12s ease-out'
-      ].join(';');
-      document.body.appendChild(dot);
+      var cursorRing = document.createElement('div');
+      var cursorDot  = document.createElement('div');
+      
+      cursorRing.id = 'cursorRing';
+      cursorDot.id  = 'cursorDot';
+      cursorRing.setAttribute('aria-hidden', 'true');
+      cursorDot.setAttribute('aria-hidden', 'true');
+
+      var baseStyle = 'position:fixed; top:0; left:0; border-radius:50%; pointer-events:none; z-index:9999; will-change:transform; mix-blend-mode:difference;';
+      
+      cursorRing.style.cssText = baseStyle + 'width:40px; height:40px; border:1px solid #fff; transition:width 0.2s, height 0.2s;';
+      cursorDot.style.cssText  = baseStyle + 'width:8px; height:8px; background:#fff;';
+
+      document.body.appendChild(cursorRing);
+      document.body.appendChild(cursorDot);
+
+      var mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      var posRing = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      var posDot  = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      var isHovering = false;
 
       document.addEventListener('mousemove', function (e) {
-        dot.style.left = e.clientX + 'px';
-        dot.style.top  = e.clientY + 'px';
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
       }, { passive: true });
+
+      // Hover effects
+      var interactives = document.querySelectorAll('a, button, .glass-card');
+      interactives.forEach(function(el) {
+        el.addEventListener('mouseenter', function() {
+          isHovering = true;
+          cursorRing.style.width = '80px';
+          cursorRing.style.height = '80px';
+          cursorRing.style.background = 'rgba(255,255,255,0.1)';
+        });
+        el.addEventListener('mouseleave', function() {
+          isHovering = false;
+          cursorRing.style.width = '40px';
+          cursorRing.style.height = '40px';
+          cursorRing.style.background = 'transparent';
+        });
+      });
+
+      function renderCursor() {
+        // Fluid interpolation (lerp)
+        posRing.x += (mouse.x - posRing.x) * 0.15;
+        posRing.y += (mouse.y - posRing.y) * 0.15;
+        posDot.x += (mouse.x - posDot.x) * 0.3; // Dot is faster
+        posDot.y += (mouse.y - posDot.y) * 0.3;
+
+        var ringOffset = isHovering ? 40 : 20;
+        cursorRing.style.transform = 'translate3d(' + (posRing.x - ringOffset) + 'px, ' + (posRing.y - ringOffset) + 'px, 0)';
+        cursorDot.style.transform  = 'translate3d(' + (posDot.x - 4) + 'px, ' + (posDot.y - 4) + 'px, 0)';
+        
+        requestAnimationFrame(renderCursor);
+      }
+      requestAnimationFrame(renderCursor);
     })();
+
+    /* ======================================================
+       10. 3D INTERACTIVE OBJECTS
+       Mark sections with data attributes for 3D transitions
+    ====================================================== */
+    (function init3DAttributes() {
+      var sections = document.querySelectorAll('section[id]');
+      sections.forEach(function (section) {
+        section.setAttribute('data-3d-enter', 'true');
+      });
+
+      /* Add perspective containers to section content */
+      document.querySelectorAll('.section .container').forEach(function (container) {
+        container.classList.add('perspective-container');
+      });
+
+      /* Add depth shadow to glass cards */
+      document.querySelectorAll('.glass-card').forEach(function (card) {
+        card.classList.add('depth-shadow');
+      });
+    })();
+
+    /* ======================================================
+       11. 3D EVENT CARD HOVER ENHANCEMENT
+       Enhanced 3D hover effect with dynamic lighting
+    ====================================================== */
+    (function init3DCardHover() {
+      setTimeout(function () {
+        document.querySelectorAll('.event-card').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            if (typeof gsap !== 'undefined') {
+              gsap.to(card, {
+                z: 20,
+                boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,245,255,0.15)',
+                duration: 0.4,
+                ease: 'power2.out'
+              });
+            }
+          });
+          card.addEventListener('mouseleave', function () {
+            if (typeof gsap !== 'undefined') {
+              gsap.to(card, {
+                z: 0,
+                boxShadow: 'var(--glass-shadow)',
+                duration: 0.4,
+                ease: 'power2.out'
+              });
+            }
+          });
+        });
+      }, 600);
+    })();
+
+    /* ======================================================
+       12. INITIALISE 3D SECTION TRANSITIONS
+    ====================================================== */
+    setTimeout(function() {
+      if (typeof window.initScrollDepth === 'function') window.initScrollDepth();
+      if (typeof window.initSectionTransitions === 'function') window.initSectionTransitions();
+    }, 100);
 
   }); /* end onReady */
 

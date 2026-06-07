@@ -57,13 +57,18 @@
         currentX += dx * lerpFactor;
         currentY += dy * lerpFactor;
 
-        el.style.transform = 'translate3d(' + currentX.toFixed(2) + 'px, ' + currentY.toFixed(2) + 'px, 0)';
+        // Premium 3D Tilt calculation
+        var maxTilt = 15;
+        var tiltX = isHovered ? -(currentY / (rect.height / 2)) * maxTilt : 0;
+        var tiltY = isHovered ? (currentX / (rect.width / 2)) * maxTilt : 0;
+
+        el.style.transform = 'translate3d(' + currentX.toFixed(2) + 'px, ' + currentY.toFixed(2) + 'px, 0) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
 
         /* Stop RAF once movement is negligible and not hovered */
         if (!isHovered && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
           currentX = 0;
           currentY = 0;
-          el.style.transform = 'translate3d(0,0,0)';
+          el.style.transform = 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg)';
           return; /* exits RAF loop */
         }
 

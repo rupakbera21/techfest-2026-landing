@@ -7,9 +7,10 @@ Welcome to the official landing page for **Techfest IIT Bombay 2026**, Asia's La
 This repository contains the front-end code for the Techfest 2026 landing page. The design is a futuristic, highly interactive, and visually stunning web experience built to showcase the scale and prestige of the event.
 
 ### Features
-- **Immersive Animations:** Features an interactive Matrix-style digital rain background spanning the entire page, dynamic hover glows, and smooth scroll-triggered reveals using GSAP.
+- **Premium 3D "Shattering Tech Core":** A custom WebGL centerpiece using Three.js (a highly realistic glass and metal Torus Knot) that physically shatters into hundreds of floating shards as you scroll through the page.
+- **Cinematic Apple-Style Scroll Depth:** Replaces standard 2D scrolling with GSAP-powered Z-axis camera zooms, making sections fly towards the user for a physical 3D tunnel sensation.
 - **Glassmorphic UI:** Modern "glass" frosted card designs that blend beautifully with the cyberpunk/tech aesthetic.
-- **3D Card Tilting:** Interactive event and speaker cards that react to mouse movements for a premium feel.
+- **Premium Magnetic 3D Interactions:** Buttons and interactive elements physically tilt and pull toward the cursor, mimicking high-end tvOS interfaces.
 - **Responsive Design:** Fully fluid layout adapting beautifully to desktop, tablet, and mobile screens.
 - **No-Framework Vanilla Stack:** Pure HTML, CSS, and JS. Lightweight, fast, and optimized for performance without heavy framework overhead.
 
@@ -24,11 +25,13 @@ This repository contains the front-end code for the Techfest 2026 landing page. 
   - `components.css` - Reusable UI elements (buttons, badges, cards).
   - `main.css` - Core layout and section-specific styling.
 - `animations/` - Core interactive animation logic.
-  - `digitalRain.js` - Global matrix rain canvas overlay.
   - `cardTilt.js` - 3D hover effects.
-  - `magnetic.js` - Magnetic button cursor interactions.
+  - `magnetic.js` - Premium magnetic button cursor interactions.
   - `init.js` - Master bootstrap and GSAP scroll triggers.
-- `hooks/` & `utils/` - JavaScript utilities and helpers for scroll observers, parallax, and data handling.
+  - `sectionTransitions.js` - GSAP Z-axis scroll depth animations.
+- `utils/` - JavaScript utilities and WebGL core.
+  - `threeScene.js` - Master Three.js scene setup.
+  - `threeTechCore.js` - The Shattering Tech Core WebGL implementation.
 
 ## 🛠️ How to Run Locally
 

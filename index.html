@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="styles/typography.css" />
   <link rel="stylesheet" href="styles/animations.css" />
   <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/3d.css" />
   <link rel="stylesheet" href="styles/main.css" />
 
   <style>
@@ -38,6 +39,9 @@
 <body>
   <!-- SVG Sprite -->
   <div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" id="svgSprite"></div>
+
+  <!-- Persistent 3D Scene Canvas -->
+  <canvas id="sceneCanvas" class="scene-canvas" aria-hidden="true"></canvas>
 
   <!-- Scan line overlay -->
   <div class="scan-overlay" aria-hidden="true"></div>
@@ -101,7 +105,7 @@
 
         <!-- Main title -->
         <h1 class="hero__title" id="heroTitle">
-          <span class="hero__title-text">TECHFEST</span>
+          <span class="hero__title-text glitch-text" data-text="TECHFEST">TECHFEST</span>
           <span class="hero__year-line">2 0 2 6</span>
         </h1>
 
@@ -139,7 +143,7 @@
       <div class="container">
         <header class="section__header">
           <span class="section-tag">About Techfest</span>
-          <h2 class="section-title" id="aboutTitle">Humanity's Greatest<br>Tech Convergence</h2>
+          <h2 class="section-title text-stroke-fill" id="aboutTitle">Humanity's Greatest<br>Tech Convergence</h2>
           <p class="section-subtitle">
             Since 1998, Techfest has united the world's most brilliant minds — engineers, scientists,
             entrepreneurs, and dreamers — on one electrifying stage.
@@ -178,8 +182,8 @@
     <section id="events" class="section" aria-labelledby="eventsTitle">
       <div class="container">
         <header class="section__header">
-          <span class="section-tag">145+ Competitions</span>
-          <h2 class="section-title" id="eventsTitle">Choose Your Arena</h2>
+          <span class="section-tag">Featured Events</span>
+          <h2 class="section-title text-stroke-fill" id="eventsTitle">Competitions &<br>Exhibitions</h2>
           <p class="section-subtitle">
             From autonomous robotics to bleeding-edge AI — find the competition that will define your career.
           </p>
@@ -206,8 +210,8 @@
     <section id="speakers" class="section" aria-labelledby="speakersTitle">
       <div class="container">
         <header class="section__header">
-          <span class="section-tag">Keynote Speakers</span>
-          <h2 class="section-title" id="speakersTitle">Minds That<br>Shape Tomorrow</h2>
+          <span class="section-tag">Eminent Speakers</span>
+          <h2 class="section-title text-stroke-fill" id="speakersTitle">Learn From<br>The Legends</h2>
           <p class="section-subtitle">
             Industry titans, world-renowned researchers, and visionary founders — all on one stage.
           </p>
@@ -399,6 +403,7 @@
        ============================================================ -->
   <!-- CDN Dependencies -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
@@ -414,14 +419,16 @@
   <script src="utils/scrollAnimator.js"></script>
   <script src="utils/main.js"></script>
   <script src="utils/threeScene.js"></script>
+  <script src="utils/threeTechCore.js"></script>
 
   <!-- ============================================================
        ANIMATIONS — loaded after all utils so GSAP/Three are ready
        ============================================================ -->
   <script src="animations/magnetic.js"></script>
   <script src="animations/cardTilt.js"></script>
-  <script src="animations/digitalRain.js"></script>
   <script src="animations/titleGlow.js"></script>
+  <script src="animations/scrollDepth.js"></script>
+  <script src="animations/sectionTransitions.js"></script>
   <!-- init.js MUST be last — it calls all the above -->
   <script src="animations/init.js"></script>
 </body>

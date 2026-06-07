@@ -77,12 +77,13 @@
 
 /* ---- GLASS CARD ---- */
 .glass-card {
-  background: var(--grad-card);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
-  position: relative;
+  color: var(--clr-text-primary);
+  position: relative; /* For tech corners */
   overflow: hidden;
   transition: transform var(--dur-med) var(--ease-out),
               box-shadow var(--dur-med) var(--ease-out),
@@ -97,8 +98,8 @@
 }
 .glass-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--glass-shadow-lg), var(--glow-cyan-sm);
-  border-color: var(--clr-border-bright);
+  box-shadow: var(--glow-cyan-md);
+  border-color: rgba(0,245,255,0.4);
 }
 
 /* ---- BADGE ---- */
@@ -286,4 +287,70 @@
   background: var(--clr-cyan);
   box-shadow: var(--glow-cyan);
   flex-shrink: 0;
+}
+
+/* ============================================================
+   BRUTALIST TECH UI ADDITIONS (Singularity Theme)
+   ============================================================ */
+
+/* ---- FILM GRAIN OVERLAY ---- */
+.film-grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: 0.7;
+  animation: grain-dance 0.2s steps(2) infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes grain-dance {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* ---- TECH CORNERS (Crosshairs) ---- */
+.tech-corners {
+  position: relative;
+}
+.tech-corners::before,
+.tech-corners::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.tech-corners::before {
+  /* Top-left and Bottom-right crosshairs */
+  background: 
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) bottom right / 1px 10px no-repeat;
+}
+.tech-corners::after {
+  /* Top-right and Bottom-left crosshairs */
+  background: 
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--clr-cyan), var(--clr-cyan)) bottom left / 1px 10px no-repeat;
+}
+
+/* ---- MICRO TECH TEXT ---- */
+.micro-text {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--clr-cyan);
+  opacity: 0.7;
+  text-transform: uppercase;
 }
